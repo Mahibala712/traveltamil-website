@@ -10,7 +10,14 @@ nav a{color:white;margin:10px;text-decoration:none;font-weight:bold}
 .card{background:white;width:85%;margin:15px auto;padding:20px;border-radius:15px;box-shadow:0 2px 8px #ccc}
 .card img{width:100%;border-radius:10px}
 h2{color:#e65100}
-.btn{display:inline-block;background:#e65100;color:white;padding:10px 20px;border-radius:20px;text-decoration:none;font-weight:bold;margin-top:10px}
+.btn{display:inline-block;background:#e65100;color:white;padding:10px 20px;border-radius:20px;text-decoration:none;font-weight:bold;margin-top:10px;border:none;font-size:16px}
+#result{font-size:24px;font-weight:bold;color:#e65100}
+input,textarea{width:90%;padding:12px;margin:8px;border-radius:10px;border:1px solid #ccc;font-size:16px}
+table{width:100%;border-collapse:collapse}
+td,th{border:1px solid #ddd;padding:10px}
+th{background:#e65100;color:white}
+.gallery img{width:31%;height:90px;object-fit:cover;margin:3px;border-radius:10px}
+#topBtn{position:fixed;bottom:20px;right:20px;background:#e65100;color:white;border:none;padding:14px;border-radius:50%;font-size:18px}
 footer{background:#333;color:white;padding:15px}
 </style>
 </head>
@@ -18,28 +25,76 @@ footer{background:#333;color:white;padding:15px}
 <header><h1>🌴 TravelTamil</h1><p>Explore Tamil Nadu Tourism</p></header>
 <nav><a href="#home">Home</a><a href="#places">Places</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 
-<div class="card" id="home"><h2>Welcome to TravelTamil</h2><p>Tamil Nadu is famous for temples, beaches, hill stations and culture.</p></div>
+<div class="card" id="home"><h2>Welcome to TravelTamil</h2><p>Tamil Nadu is famous for temples, beaches, hill stations and culture.</p>
+<input id="search" placeholder="🔍 Search place... Ooty, Madurai" onkeyup="searchPlace()"></div>
 
-<div class="card" id="places"><h2>🏖️ Chennai</h2><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chennai_beach2.jpg?width=800"><p>Marina Beach and Kapaleeshwarar Temple are famous places in Chennai.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Marina+Beach+Chennai">📍 View Location</a></div>
+<div class="card"><h2>🎲 Enga Polam?</h2><p>Enga porathunu theriyalaya? Button click pannu!</p><p id="result">?</p><button class="btn" onclick="pickPlace()">Enakku Oru Place Sollu</button></div>
 
-<div class="card"><h2>🛕 Madurai</h2><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Meenakshi_Amman.jpg?width=800"><p>Meenakshi Amman Temple is the most famous temple in Madurai.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Meenakshi+Amman+Temple+Madurai">📍 View Location</a></div>
+<div class="card place" id="places"><h2>🏖️ Chennai</h2><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chennai_beach2.jpg?width=800"><p>Marina Beach and Kapaleeshwarar Temple are famous places in Chennai.</p><p>🎟️ Entry: Free | 🕐 Timing: Full Day</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Marina+Beach+Chennai">📍 View Location</a></div>
 
-<div class="card"><h2>🏛️ Thanjavur</h2><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Brihadeeswarar_Temple_Thanjavur_TN.jpg?width=800"><p>Brihadeeswarar Temple is also called the Big Temple. It was built by Raja Raja Chola.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Brihadeeswarar+Temple+Thanjavur">📍 View Location</a></div>
+<div class="card place"><h2>🛕 Madurai</h2><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Meenakshi_Amman.jpg?width=800"><p>Meenakshi Amman Temple is the most famous temple in Madurai.</p><p>🎟️ Entry: Free | 🕐 Timing: 5 AM - 9 PM</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Meenakshi+Amman+Temple+Madurai">📍 View Location</a></div>
 
-<div class="card"><h2>🌿 Ooty</h2><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Boating_in_ooty_lake.JPG?width=800"><p>Ooty is a beautiful hill station with Botanical Garden and Ooty Lake.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Ooty+Lake">📍 View Location</a></div>
+<div class="card place"><h2>🏛️ Thanjavur</h2><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Brihadeeswarar_Temple_Thanjavur_TN.jpg?width=800"><p>Brihadeeswarar Temple is also called the Big Temple. It was built by Raja Raja Chola.</p><p>🎟️ Entry: Free | 🕐 Timing: 6 AM - 8 PM</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Brihadeeswarar+Temple+Thanjavur">📍 View Location</a></div>
 
-<div class="card"><h2>⛰️ Kodaikanal</h2><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kodaikanal_lake.jpg?width=800"><p>Kodaikanal Lake and Pillar Rocks are famous tourist places.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Kodaikanal+Lake">📍 View Location</a></div>
+<div class="card place"><h2>🌿 Ooty</h2><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Boating_in_ooty_lake.JPG?width=800"><p>Ooty is a beautiful hill station with Botanical Garden and Ooty Lake.</p><p>🎟️ Entry: ₹30 | 🕐 Timing: 9 AM - 6 PM</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Ooty+Lake">📍 View Location</a></div>
 
-<div class="card"><h2>🌉 Rameswaram</h2><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pamban_Bridge,_Rameswaram.jpg?width=800"><p>Ramanathaswamy Temple and Pamban Bridge are famous in Rameswaram.</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Pamban+Bridge+Rameswaram">📍 View Location</a></div>
+<div class="card place"><h2>⛰️ Kodaikanal</h2><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kodaikanal_lake.jpg?width=800"><p>Kodaikanal Lake and Pillar Rocks are famous tourist places.</p><p>🎟️ Entry: Free | 🕐 Timing: 9 AM - 6 PM</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Kodaikanal+Lake">📍 View Location</a></div>
 
-<div class="card"><h2>📅 Best Time to Visit</h2><p><b>Chennai, Madurai, Thanjavur:</b> November to February</p><p><b>Ooty, Kodaikanal:</b> April to June</p><p><b>Rameswaram:</b> October to April</p></div>
+<div class="card place"><h2>🌉 Rameswaram</h2><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pamban_Bridge,_Rameswaram.jpg?width=800"><p>Ramanathaswamy Temple and Pamban Bridge are famous in Rameswaram.</p><p>🎟️ Entry: Free | 🕐 Timing: 5 AM - 9 PM</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Pamban+Bridge+Rameswaram">📍 View Location</a></div>
+
+<div class="card place"><h2>🌅 Kanyakumari</h2><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Vivekananda_Rock_Memorial,_Kanyakumari.jpg?width=800"><p>Vivekananda Rock and sunrise are famous in Kanyakumari.</p><p>🎟️ Entry: ₹50 Boat | 🕐 Timing: 8 AM - 4 PM</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Vivekananda+Rock+Kanyakumari">📍 View Location</a></div>
+
+<div class="card place"><h2>🗿 Mahabalipuram</h2><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Shore_Temple_Mahabalipuram.jpg?width=800"><p>Shore Temple and stone carvings are famous in Mahabalipuram.</p><p>🎟️ Entry: ₹40 | 🕐 Timing: 6 AM - 6 PM</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Shore+Temple+Mahabalipuram">📍 View Location</a></div>
+
+<div class="card place"><h2>🍃 Yercaud</h2><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Yercaud_Lake.jpg?width=800"><p>Yercaud is a cool hill station near Salem.</p><p>🎟️ Entry: Free | 🕐 Timing: 9 AM - 6 PM</p><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Yercaud+Lake">📍 View Location</a></div>
+
+<div class="card gallery"><h2>📸 Gallery</h2>
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chennai_beach2.jpg?width=400">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Meenakshi_Amman.jpg?width=400">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Boating_in_ooty_lake.JPG?width=400">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kodaikanal_lake.jpg?width=400">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pamban_Bridge,_Rameswaram.jpg?width=400">
+<img src="https://commons.wikimedia.org/wiki/Special:FilePath/Brihadeeswarar_Temple_Thanjavur_TN.jpg?width=400">
+</div>
+
+<div class="card"><h2>📅 Best Time to Visit</h2><p><b>Chennai, Madurai, Thanjavur:</b> November to February</p><p><b>Ooty, Kodaikanal, Yercaud:</b> April to June</p><p><b>Rameswaram, Kanyakumari:</b> October to April</p></div>
+
+<div class="card"><h2>💰 2 Days Budget Plan</h2>
+<table><tr><th>Item</th><th>Cost</th></tr>
+<tr><td>Bus / Train</td><td>₹500</td></tr>
+<tr><td>Hotel</td><td>₹1000</td></tr>
+<tr><td>Food</td><td>₹600</td></tr>
+<tr><td>Entry Ticket</td><td>₹200</td></tr>
+<tr><td><b>Total</b></td><td><b>₹2300</b></td></tr></table></div>
 
 <div class="card"><h2>🍽️ Famous Food</h2><p><b>Chennai:</b> Idli, Dosa</p><p><b>Madurai:</b> Jigarthanda</p><p><b>Thanjavur:</b> Degree Coffee</p><p><b>Ooty:</b> Homemade Chocolate</p></div>
 
 <div class="card" id="about"><h2>About Tamil Nadu</h2><p>Tamil Nadu is known for Pongal, Carnatic music and Bharatanatyam.</p></div>
 
-<div class="card" id="contact"><h2>Contact Us</h2><p>Email: traveltamil@gmail.com</p></div>
+<div class="card" id="contact"><h2>💬 Feedback</h2>
+<input id="name" placeholder="Your Name">
+<textarea id="msg" placeholder="Your Message"></textarea>
+<button class="btn" onclick="sendFeedback()">Send</button>
+<p>Email: traveltamil@gmail.com</p></div>
 
 <footer><p>© 2026 TravelTamil Project</p></footer>
+<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆️</button>
+
+<script>
+function pickPlace(){
+var places=["🏖️ Chennai polam!","🛕 Madurai polam!","🏛️ Thanjavur polam!","🌿 Ooty polam!","⛰️ Kodaikanal polam!","🌉 Rameswaram polam!","🌅 Kanyakumari polam!","🗿 Mahabalipuram polam!","🍃 Yercaud polam!"];
+document.getElementById("result").innerHTML=places[Math.floor(Math.random()*places.length)];
+}
+function searchPlace(){
+var text=document.getElementById("search").value.toLowerCase();
+var cards=document.getElementsByClassName("place");
+for(var i=0;i<cards.length;i++){
+cards[i].style.display=cards[i].innerText.toLowerCase().includes(text)?"block":"none";
+}
+}
+function sendFeedback(){
+alert("Thanks "+document.getElementById("name").value+"! Feedback received ✅");
+}
+</script>
 </body>
 </html>
