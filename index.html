@@ -6,11 +6,13 @@
 body{font-family:Arial;margin:0;background:#fff8e7;text-align:center}
 header{background:#e65100;color:white;padding:25px}
 nav{background:#333;padding:12px}
-nav a{color:white;margin:10px;text-decoration:none;font-weight:bold}
+nav a{color:white;margin:8px;text-decoration:none;font-weight:bold}
 .card{background:white;width:85%;margin:15px auto;padding:20px;border-radius:15px;box-shadow:0 2px 8px #ccc}
 .card img{width:100%;border-radius:10px}
 h2{color:#e65100}
-button{background:#e65100;color:white;padding:10px 20px;border-radius:20px;border:none;font-weight:bold;margin:5px;font-size:16px}
+button{background:#e65100;color:white;padding:10px 18px;border-radius:20px;border:none;font-weight:bold;margin:5px}
+select{width:90%;padding:10px;margin:8px;border-radius:10px}
+label{display:block;text-align:left;margin:10px 30px;font-size:17px}
 footer{background:#333;color:white;padding:15px}
 </style>
 </head>
@@ -20,38 +22,63 @@ footer{background:#333;color:white;padding:15px}
 
 <div class="card" id="home"><h2>Welcome to TravelTamil</h2><p>Tamil Nadu is famous for temples, beaches, hill stations and culture.</p></div>
 
-<div class="card" id="places"><h2>🏖️ Chennai</h2><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chennai_beach2.jpg?width=800"><p>Marina Beach and Kapaleeshwarar Temple are famous places in Chennai.</p></div>
+<div class="card"><h2>🧠 Quiz</h2>
+<p><b>1. Marina Beach enga iruku?</b></p><button onclick="ans(1,'Chennai')">Chennai</button><button onclick="ans(1,'Madurai')">Madurai</button>
+<p><b>2. Meenakshi Temple enga iruku?</b></p><button onclick="ans(2,'Ooty')">Ooty</button><button onclick="ans(2,'Madurai')">Madurai</button>
+<p><b>3. Brihadeeswarar Temple enga iruku?</b></p><button onclick="ans(3,'Thanjavur')">Thanjavur</button><button onclick="ans(3,'Salem')">Salem</button>
+<p><b>4. Pamban Bridge enga iruku?</b></p><button onclick="ans(4,'Kanyakumari')">Kanyakumari</button><button onclick="ans(4,'Rameswaram')">Rameswaram</button>
+<p><b>5. Ooty enna place?</b></p><button onclick="ans(5,'Hill Station')">Hill Station</button><button onclick="ans(5,'Beach')">Beach</button>
+<h3 style="color:#e65100">Score: <span id="score">0</span> / 5</h3>
+</div>
 
-<div class="card"><h2>🛕 Madurai</h2><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Meenakshi_Amman.jpg?width=800"><p>Meenakshi Amman Temple is the most famous temple in Madurai.</p></div>
+<div class="card"><h2>🎒 Packing Checklist</h2>
+<label><input type="checkbox" onchange="pack()"> Dress</label>
+<label><input type="checkbox" onchange="pack()"> Charger</label>
+<label><input type="checkbox" onchange="pack()"> Water Bottle</label>
+<label><input type="checkbox" onchange="pack()"> Snacks</label>
+<label><input type="checkbox" onchange="pack()"> Money / ATM Card</label>
+<h3 style="color:#e65100"><span id="ready">0</span> / 5 ready</h3>
+</div>
 
-<div class="card"><h2>🌿 Ooty</h2><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Boating_in_ooty_lake.JPG?width=800"><p>Ooty is a beautiful hill station with Botanical Garden and Ooty Lake.</p></div>
+<div class="card"><h2>🗓️ Trip Planner</h2>
+<select id="trip"><option>Chennai</option><option>Madurai</option><option>Ooty</option><option>Kodaikanal</option><option>Rameswaram</option></select><br>
+<button onclick="plan()">Plan Podu</button><p id="planText"></p>
+</div>
 
-<div class="card"><h2>⛰️ Kodaikanal</h2><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kodaikanal_lake.jpg?width=800"><p>Kodaikanal Lake and Pillar Rocks are famous tourist places.</p></div>
-
-<div class="card"><h2>🌉 Rameswaram</h2><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pamban_Bridge,_Rameswaram.jpg?width=800"><p>Ramanathaswamy Temple and Pamban Bridge are famous in Rameswaram.</p></div>
+<div class="card"><h2>📏 Distance Calculator</h2>
+<select id="from"><option>Vellore</option><option>Chennai</option><option>Madurai</option></select>
+<select id="to"><option>Chennai</option><option>Madurai</option><option>Ooty</option></select><br>
+<button onclick="dist()">Distance Paaru</button><p id="distText"></p>
+</div>
 
 <div class="card"><h2>🗣️ Help Words</h2>
-<p>Button click pannu, phone pesum</p>
 <button onclick="speakText('Where can I get food?')">🍽️ Saapadu enga kidaikum? 🔊</button><br>
 <button onclick="speakText('Where is the bus stand?')">🚌 Bus stand enga? 🔊</button><br>
 <button onclick="speakText('How much is this?')">💰 Idhu evlo? 🔊</button><br>
-<button onclick="speakText('Please reduce the price')">🛍️ Konjam kammi pannunga 🔊</button><br>
 <button onclick="speakText('Please help me')">🙏 Konjam help pannunga 🔊</button><br>
 <button onclick="speakText('Where is the hospital?')">🏥 Hospital enga iruku? 🔊</button><br>
 <button onclick="speakText('Where is a hotel?')">🏨 Hotel enga iruku? 🔊</button><br>
 <button onclick="speakText('Thank you')">😊 Nandri 🔊</button>
 </div>
 
+<div class="card" id="places"><h2>🏖️ Chennai 🤍</h2><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chennai_beach2.jpg?width=800"><p>Marina Beach and Kapaleeshwarar Temple are famous places in Chennai.</p></div>
+<div class="card"><h2>🛕 Madurai 🤍</h2><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Meenakshi_Amman.jpg?width=800"><p>Meenakshi Amman Temple is the most famous temple in Madurai.</p></div>
+<div class="card"><h2>🌿 Ooty 🤍</h2><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Boating_in_ooty_lake.JPG?width=800"><p>Ooty is a beautiful hill station with Botanical Garden and Ooty Lake.</p></div>
+<div class="card"><h2>⛰️ Kodaikanal 🤍</h2><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kodaikanal_lake.jpg?width=800"><p>Kodaikanal Lake and Pillar Rocks are famous tourist places.</p></div>
+<div class="card"><h2>🌉 Rameswaram 🤍</h2><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pamban_Bridge,_Rameswaram.jpg?width=800"><p>Ramanathaswamy Temple and Pamban Bridge are famous in Rameswaram.</p></div>
+
 <div class="card"><h2>🍽️ Famous Food</h2><p><b>Chennai:</b> Idli, Dosa</p><p><b>Madurai:</b> Jigarthanda</p><p><b>Ooty:</b> Homemade Chocolate</p></div>
-
 <div class="card" id="about"><h2>About Tamil Nadu</h2><p>Tamil Nadu is known for Pongal, Carnatic music and Bharatanatyam.</p></div>
-
 <div class="card" id="contact"><h2>Contact Us</h2><p>Email: traveltamil@gmail.com</p></div>
-
 <footer><p>© 2026 TravelTamil Project</p></footer>
 
 <script>
-function speakText(text){var v=new SpeechSynthesisUtterance(text);v.lang="en-US";speechSynthesis.speak(v);}
+let done={},score=0;
+function ans(q,a){let correct={1:'Chennai',2:'Madurai',3:'Thanjavur',4:'Rameswaram',5:'Hill Station'};if(done[q])return;done[q]=1;if(a==correct[q])score++;document.getElementById('score').innerText=score;}
+function pack(){document.getElementById('ready').innerText=document.querySelectorAll('input:checked').length;}
+function plan(){let p=document.getElementById('trip').value;document.getElementById('planText').innerText=p+' Trip: Day 1 famous places paaru, Day 2 food and shopping.';}
+function dist(){let f=document.getElementById('from').value,t=document.getElementById('to').value;document.getElementById('distText').innerText=f+' to '+t+' approx distance paaka Google Maps use pannu.';}
+function speakText(text){var v=new SpeechSynthesisUtterance(text);v.lang='en-US';speechSynthesis.speak(v);}
 </script>
 </body>
 </html>
