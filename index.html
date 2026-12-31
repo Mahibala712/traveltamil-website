@@ -1,146 +1,57 @@
 <!DOCTYPE html>
-<html><head><title>TravelTamil</title>
+<html>
+<head>
+<title>TravelTamil</title>
 <style>
 body{font-family:Arial;margin:0;background:#fff8e7;text-align:center}
-body.dark{background:#111;color:#fff}body.dark .card{background:#222;color:#fff}
-header{background:#e65100;color:#fff;padding:25px}
-nav{background:#333;padding:12px}nav a{color:#fff;margin:10px;text-decoration:none;font-weight:bold}
-.card{background:#fff;width:85%;margin:15px auto;padding:20px;border-radius:15px;box-shadow:0 2px 8px #ccc}
-.card img{width:100%;border-radius:10px}h2{color:#e65100}
-.btn{display:inline-block;background:#e65100;color:#fff;padding:10px 18px;border-radius:20px;text-decoration:none;font-weight:bold;margin:5px;border:none;font-size:16px}
-.white{background:#fff;color:#e65100}.green{background:#25D366}.blue{background:#1565c0}
-.big{font-size:20px;font-weight:bold;color:#e65100}
-input,textarea,select{width:90%;padding:12px;margin:8px;border-radius:10px;border:1px solid #ccc;font-size:16px}
-.check input{width:auto}.check{text-align:left;font-size:18px;line-height:2}
-table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:10px}th{background:#e65100;color:#fff}
-.gallery img{width:31%;height:90px;object-fit:cover;margin:3px}
-.heart{background:none;border:none;font-size:28px}
-#topBtn{position:fixed;bottom:20px;right:20px;background:#e65100;color:#fff;border:none;padding:14px;border-radius:50%}
-footer{background:#333;color:#fff;padding:15px}
-</style></head><body>
-<header><h1>🌴 TravelTamil</h1><p id="subtitle">Explore Tamil Nadu Tourism</p>
-<button class="btn white" onclick="changeLang()">தமிழ் / English</button>
-<button class="btn white" onclick="document.body.classList.toggle('dark')">🌙 Dark Mode</button>
-<a class="btn green" href="https://wa.me/?text=TravelTamil%20https://mahibala712.github.io/traveltamil-website">📲 WhatsApp Share</a></header>
+header{background:#e65100;color:white;padding:25px}
+nav{background:#333;padding:12px}
+nav a{color:white;margin:10px;text-decoration:none;font-weight:bold}
+.card{background:white;width:85%;margin:15px auto;padding:20px;border-radius:15px;box-shadow:0 2px 8px #ccc}
+.card img{width:100%;border-radius:10px}
+h2{color:#e65100}
+button{background:#e65100;color:white;padding:10px 20px;border-radius:20px;border:none;font-weight:bold;margin:5px;font-size:16px}
+footer{background:#333;color:white;padding:15px}
+</style>
+</head>
+<body>
+<header><h1>🌴 TravelTamil</h1><p>Explore Tamil Nadu Tourism</p></header>
 <nav><a href="#home">Home</a><a href="#places">Places</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 
-<div class="card"><img id="slider"><p id="slideName" class="big"></p></div>
+<div class="card" id="home"><h2>Welcome to TravelTamil</h2><p>Tamil Nadu is famous for temples, beaches, hill stations and culture.</p></div>
 
-<div class="card" id="home"><h2 id="welcome">Welcome to TravelTamil</h2>
-<p id="welcomeText">Tamil Nadu is famous for temples, beaches, hill stations and culture.</p>
-<input id="search" placeholder="🔍 Search place... Ooty" onkeyup="searchPlace()"></div>
+<div class="card" id="places"><h2>🏖️ Chennai</h2><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Chennai_beach2.jpg?width=800"><p>Marina Beach and Kapaleeshwarar Temple are famous places in Chennai.</p></div>
 
-<div class="card"><h2>🏨 Nearby Help</h2><select id="nearPlace"></select><br>
-<button class="btn" onclick="nearby('hotels')">🏨 Hotel</button>
-<button class="btn" onclick="nearby('restaurants')">🍽️ Food</button>
-<button class="btn" onclick="nearby('hospitals')">🏥 Hospital</button>
-<button class="btn" onclick="nearby('petrol pump')">⛽ Petrol</button>
-<button class="btn" onclick="nearby('ATM')">🏧 ATM</button></div>
+<div class="card"><h2>🛕 Madurai</h2><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Meenakshi_Amman.jpg?width=800"><p>Meenakshi Amman Temple is the most famous temple in Madurai.</p></div>
 
-<div class="card"><h2>🌦️ Weather / 🚆 Ticket</h2><select id="weatherPlace"></select><br>
-<button class="btn blue" onclick="weather()">🌦️ Weather Paaru</button>
-<a class="btn blue" href="https://www.irctc.co.in">🚆 Train Ticket</a>
-<a class="btn green" href="https://www.tnstconline.in">🚌 Bus Ticket</a></div>
+<div class="card"><h2>🌿 Ooty</h2><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Boating_in_ooty_lake.JPG?width=800"><p>Ooty is a beautiful hill station with Botanical Garden and Ooty Lake.</p></div>
 
-<div class="card"><h2>💰 Budget Calculator</h2>
-<input id="persons" type="number" placeholder="Evlo peru? 4">
-<input id="days" type="number" placeholder="Evlo naal? 2">
-<button class="btn" onclick="budget()">Selavu Evlo?</button><p id="budgetResult" class="big"></p></div>
+<div class="card"><h2>⛰️ Kodaikanal</h2><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kodaikanal_lake.jpg?width=800"><p>Kodaikanal Lake and Pillar Rocks are famous tourist places.</p></div>
 
-<div class="card"><h2>🗣️ Help Words</h2><p>Button click pannu, phone pesum</p>
-<button class="btn" onclick="speakText('Where is the toilet?')">🚻 Toilet enga iruku? 🔊</button><br>
-<button class="btn" onclick="speakText('Where is the auto stand?')">🛺 Auto stand enga? 🔊</button><br>
-<button class="btn" onclick="speakText('I am not feeling well')">🤒 Enakku udambu sari illa 🔊</button><br>
-<button class="btn" onclick="speakText('Where is the police station?')">👮 Police station enga? 🔊</button></div>
+<div class="card"><h2>🌉 Rameswaram</h2><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pamban_Bridge,_Rameswaram.jpg?width=800"><p>Ramanathaswamy Temple and Pamban Bridge are famous in Rameswaram.</p></div>
 
-<div class="card"><h2>🎲 Enga Polam?</h2><p id="result" class="big">?</p>
-<button class="btn" onclick="pickPlace()">Enakku Oru Place Sollu</button></div>
+<div class="card"><h2>🗣️ Help Words</h2>
+<p>Button click pannu, phone pesum</p>
+<button onclick="speakText('Where can I get food?')">🍽️ Saapadu enga kidaikum? 🔊</button><br>
+<button onclick="speakText('Where is the bus stand?')">🚌 Bus stand enga? 🔊</button><br>
+<button onclick="speakText('How much is this?')">💰 Idhu evlo? 🔊</button><br>
+<button onclick="speakText('Please reduce the price')">🛍️ Konjam kammi pannunga 🔊</button><br>
+<button onclick="speakText('Please help me')">🙏 Konjam help pannunga 🔊</button><br>
+<button onclick="speakText('Where is the hospital?')">🏥 Hospital enga iruku? 🔊</button><br>
+<button onclick="speakText('Where is a hotel?')">🏨 Hotel enga iruku? 🔊</button><br>
+<button onclick="speakText('Thank you')">😊 Nandri 🔊</button>
+</div>
 
-<div class="card"><h2>🧠 Quiz Game</h2><div id="quiz"></div><p id="score" class="big">Score: 0 / 5</p></div>
-
-<div class="card"><h2>🎒 Packing Checklist</h2><div class="check" id="packList"></div>
-<p id="packResult" class="big">0 / 5 ready</p></div>
-
-<div class="card"><h2>🗓️ Trip Planner</h2><select id="tripPlace"></select><br>
-<button class="btn" onclick="makePlan()">Plan Podu</button><p id="plan" class="big"></p></div>
-
-<div class="card"><h2>📏 Distance Calculator</h2>
-<select id="fromPlace"><option>Vellore</option><option>Chennai</option><option>Madurai</option><option>Salem</option><option>Coimbatore</option></select>
-<select id="toPlace"></select><br>
-<button class="btn" onclick="findDistance()">Distance Paaru</button><p id="distance" class="big"></p></div>
-
-<div id="places"></div>
-<div class="card gallery"><h2>📸 Gallery</h2><div id="gallery"></div></div>
-
-<div class="card"><h2>🎉 Festival Calendar</h2>
-<table><tr><th>Festival</th><th>Month</th><th>Place</th></tr>
-<tr><td>Pongal</td><td>January</td><td>All Tamil Nadu</td></tr>
-<tr><td>Chithirai Festival</td><td>April</td><td>Madurai</td></tr>
-<tr><td>Karthigai Deepam</td><td>November</td><td>Tiruvannamalai</td></tr>
-<tr><td>Margazhi Music Festival</td><td>December</td><td>Chennai</td></tr></table></div>
-
-<div class="card"><h2>📅 Best Time / 🍽️ Famous Food</h2>
-<p><b>Chennai, Madurai, Thanjavur:</b> Nov - Feb</p>
-<p><b>Ooty, Kodaikanal, Yercaud:</b> Apr - Jun</p>
-<p><b>Chennai:</b> Idli, Dosa | <b>Madurai:</b> Jigarthanda</p>
-<p><b>Thanjavur:</b> Degree Coffee | <b>Ooty:</b> Chocolate</p></div>
+<div class="card"><h2>🍽️ Famous Food</h2><p><b>Chennai:</b> Idli, Dosa</p><p><b>Madurai:</b> Jigarthanda</p><p><b>Ooty:</b> Homemade Chocolate</p></div>
 
 <div class="card" id="about"><h2>About Tamil Nadu</h2><p>Tamil Nadu is known for Pongal, Carnatic music and Bharatanatyam.</p></div>
-<div class="card" id="contact"><h2>💬 Feedback</h2>
-<input id="name" placeholder="Your Name"><textarea placeholder="Your Message"></textarea>
-<button class="btn" onclick="alert('Thanks '+document.getElementById('name').value+'! ✅')">Send</button>
-<p>Email: traveltamil@gmail.com</p></div>
-<footer>© 2026 TravelTamil Project</footer>
-<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆️</button>
+
+<div class="card" id="contact"><h2>Contact Us</h2><p>Email: traveltamil@gmail.com</p></div>
+
+<footer><p>© 2026 TravelTamil Project</p></footer>
 
 <script>
-var W="https://commons.wikimedia.org/wiki/Special:FilePath/";
-var places=[
-["🏖️ Chennai","Chennai_beach2.jpg","Marina Beach and Kapaleeshwarar Temple are famous.","Free | Full Day","Marina+Beach+Chennai"],
-["🛕 Madurai","Meenakshi_Amman.jpg","Meenakshi Amman Temple is very famous.","Free | 5 AM - 9 PM","Meenakshi+Temple+Madurai"],
-["🏛️ Thanjavur","Brihadeeswarar_Temple_Thanjavur_TN.jpg","Big Temple was built by Raja Raja Chola.","Free | 6 AM - 8 PM","Brihadeeswarar+Temple+Thanjavur"],
-["🌿 Ooty","Boating_in_ooty_lake.JPG","Beautiful hill station with Ooty Lake.","₹30 | 9 AM - 6 PM","Ooty+Lake"],
-["⛰️ Kodaikanal","Kodaikanal_lake.jpg","Kodaikanal Lake and Pillar Rocks are famous.","Free | 9 AM - 6 PM","Kodaikanal+Lake"],
-["🌉 Rameswaram","Pamban_Bridge,_Rameswaram.jpg","Ramanathaswamy Temple and Pamban Bridge.","Free | 5 AM - 9 PM","Pamban+Bridge+Rameswaram"],
-["🌅 Kanyakumari","Vivekananda_Rock_Memorial,_Kanyakumari.jpg","Vivekananda Rock and sunrise are famous.","₹50 Boat | 8 AM - 4 PM","Vivekananda+Rock+Kanyakumari"],
-["🗿 Mahabalipuram","Shore_Temple_Mahabalipuram.jpg","Shore Temple and stone carvings are famous.","₹40 | 6 AM - 6 PM","Shore+Temple+Mahabalipuram"],
-["🍃 Yercaud","Yercaud_Lake.jpg","Cool hill station near Salem.","Free | 9 AM - 6 PM","Yercaud+Lake"]];
-var names=places.map(p=>p[0].split(" ")[1]);
-["nearPlace","weatherPlace","tripPlace","toPlace"].forEach(id=>{
-document.getElementById(id).innerHTML=names.map(n=>"<option>"+n+"</option>").join("");});
-document.getElementById("places").innerHTML=places.map(p=>
-`<div class="card place"><h2>${p[0]} <button class="heart" onclick="this.innerHTML=this.innerHTML=='❤️'?'🤍':'❤️'">🤍</button></h2>
-<img src="${W}${p[1]}?width=800"><p>${p[2]}</p><p>🎟️ Entry: ${p[3]}</p>
-<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${p[4]}">📍 View Location</a></div>`).join("");
-document.getElementById("gallery").innerHTML=places.slice(0,6).map(p=>`<img src="${W}${p[1]}?width=400">`).join("");
-var s=0;function slide(){document.getElementById("slider").src=W+places[s][1]+"?width=800";
-document.getElementById("slideName").innerHTML=places[s][0];s=(s+1)%4;}
-slide();setInterval(slide,3000);
-function speakText(t){var v=new SpeechSynthesisUtterance(t);v.lang="en-US";speechSynthesis.speak(v);}
-function nearby(t){open("https://www.google.com/maps/search/?api=1&query="+t+"+near+"+nearPlace.value);}
-function weather(){open("https://www.google.com/search?q=weather+"+weatherPlace.value);}
-function budget(){var p=persons.value,d=days.value;
-budgetResult.innerHTML="Food: ₹"+(p*d*400)+"<br>Hotel: ₹"+(d*1000)+"<br>Travel: ₹"+(p*500)+"<br>Total: ₹"+(p*d*400+d*1000+p*500);}
-function pickPlace(){result.innerHTML=names[Math.floor(Math.random()*names.length)]+" polam!";}
-var quizData=[["Meenakshi Temple enga?","Madurai","Chennai"],["Marina Beach enga?","Chennai","Ooty"],
-["Big Temple enga?","Thanjavur","Salem"],["Pamban Bridge enga?","Rameswaram","Kanyakumari"],["Ooty enna place?","Hill Station","Beach"]];
-quiz.innerHTML=quizData.map((q,i)=>`<p><b>${i+1}. ${q[0]}</b></p>
-<button class="btn" onclick="answer(this,true)">${q[1]}</button>
-<button class="btn" onclick="answer(this,false)">${q[2]}</button>`).join("");
-var score=0;function answer(b,ok){if(b.style.background)return;b.style.background=ok?"green":"red";
-if(ok)score++;document.getElementById("score").innerHTML="Score: "+score+" / 5"+(score==5?" 🏆":"");}
-packList.innerHTML=["Dress","Charger","Water Bottle","Snacks","Money / ATM Card"].map(x=>
-`<label><input type="checkbox" class="pack" onchange="checkPack()"> ${x}</label><br>`).join("");
-function checkPack(){var c=document.querySelectorAll(".pack:checked").length;
-packResult.innerHTML=c+" / 5 ready"+(c==5?" ✅ Trip Ready!":"");}
-function makePlan(){plan.innerHTML="Day 1: "+tripPlace.value+" main place paaru<br>Day 2: Shopping + Famous food sapidu";}
-function findDistance(){var km={"Vellore":140,"Chennai":0,"Madurai":460,"Salem":340,"Coimbatore":500};
-var to={"Chennai":0,"Madurai":460,"Thanjavur":350,"Ooty":560,"Kodaikanal":530,"Rameswaram":560,"Kanyakumari":700,"Mahabalipuram":60,"Yercaud":360};
-distance.innerHTML=fromPlace.value+" to "+toPlace.value+" = "+Math.abs(to[toPlace.value]-km[fromPlace.value]+140)+" km 🚗";}
-function searchPlace(){var t=search.value.toLowerCase();
-document.querySelectorAll(".place").forEach(c=>c.style.display=c.innerText.toLowerCase().includes(t)?"block":"none");}
-var tamil=false;function changeLang(){tamil=!tamil;
-subtitle.innerHTML=tamil?"தமிழ்நாட்டு சுற்றுலாவை பாருங்கள்":"Explore Tamil Nadu Tourism";
-welcome.innerHTML=tamil?"TravelTamil-க்கு வரவேற்கிறோம்":"Welcome to TravelTamil";
-welcomeText.innerHTML=tamil?"தமிழ்நாடு கோவில்கள், கடற்கரைகள், மலைகளுக்கு புகழ்பெற்றது.":"Tamil Nadu is famous for temples, beaches, hill stations and culture.";}
-</script></body></html>
+function speakText(text){var v=new SpeechSynthesisUtterance(text);v.lang="en-US";speechSynthesis.speak(v);}
+</script>
+</body>
+</html>
